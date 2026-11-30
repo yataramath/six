@@ -68,15 +68,16 @@ svg#board { display: block; width: 100%; max-width: 580px; margin: 0 auto; heigh
 .ghosts { opacity: .42; pointer-events: none; }
 .seam { fill: none; stroke: var(--ink-soft); stroke-width: 1.5; stroke-dasharray: 3 6; pointer-events: none; }
 .wrap.wide { max-width: 1220px; }
-.sheet.t3 { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 12px; align-items: center; }
-@media (max-width: 780px) { .sheet.t3 { grid-template-columns: minmax(0, 1fr); } }
-.t3d { position: relative; aspect-ratio: 5 / 4; min-width: 0; }
+.sheet.t3 { padding: 6px; }
+.mapsec { border-top: 1.5px solid var(--line); padding-top: 10px; }
+.mapsec svg#board { max-width: 100%; }
+.t3d { position: relative; aspect-ratio: 4 / 3; min-width: 0; }
+body.focus .t3d { width: min(100%, calc((100dvh - 96px) * 4 / 3)); margin: 0 auto; }
 .t3d canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
 .t3d .t3bar { position: absolute; left: 6px; right: 6px; bottom: 4px; display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; color: var(--ink-soft); pointer-events: none; }
 .t3d .t3bar button { pointer-events: auto; font-size: 12px; padding: 4px 10px; }
 .t3d.nogl::after { content: '立体表示を出せませんでした。展開図で遊べます。'; position: absolute; inset: 0; display: grid; place-items: center; color: var(--ink-soft); font-size: 13px; }
-.netbox { min-width: 0; } .netcap { font-size: 12px; font-weight: 700; color: var(--ink-soft); letter-spacing: .08em; margin: 0 0 4px 4px; }
-body.focus .sheet.t3 { display: grid; } body.focus .sheet.t3 svg#board { width: 100%; }
+.netcap { font-size: 12px; font-weight: 700; color: var(--ink-soft); letter-spacing: .08em; margin: 0 0 6px; }
 @media (max-width: 560px) { header .t { flex: 1 1 calc(100% - 70px); } header .modes { margin-left: 66px; } }
 .upmark { font-family: var(--font-hand); font-size: 17px; font-weight: 600; text-anchor: start; pointer-events: none; fill: #b8860b; }
 .tint { fill: transparent; pointer-events: none; transition: fill .3s; }
@@ -1021,7 +1022,7 @@ let RULES = null;
   const dateOf = (t) => { const d = new Date(t || 0); return t ? L(`${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日`, `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`) : ''; };
   let hallData = null, hallError = false;   // 言語を切り替えたときに殿堂を描き直すため
   function showSummary(d) {
-    if (!d || !d.stats) return;
+    if (!d || !d.stats || (d.game && d.game !== GAME_KEY)) return;   // an old record keeper answers with another game
     hallData = d; hallError = false;
     const put = (k, idRate, idN) => {
       const s = d.stats[k] || { games: 0, wins: 0, draws: 0 };
